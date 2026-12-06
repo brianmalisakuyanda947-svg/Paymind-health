@@ -26,7 +26,7 @@ test('builds the PayMind interface with no login and fictional sample data', () 
     assert.doesNotMatch(html, /sb_publishable_/);
     assert.doesNotMatch(html, /service_role|sb_secret_/i);
     assert.match(html, /no database connection/i);
-    assert.match(fs.readFileSync(path.join(outputDir, 'robots.txt'), 'utf8'), /Disallow: \/);
+    assert.ok(fs.readFileSync(path.join(outputDir, 'robots.txt'), 'utf8').includes('Disallow: /'));
   } finally {
     fs.rmSync(outputDir, {recursive: true, force: true});
   }
