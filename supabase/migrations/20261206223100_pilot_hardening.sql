@@ -11,8 +11,6 @@
 -- 5) Keep recovery evidence in a private, tenant-scoped Storage bucket.
 -- 6) Keep audit records user-bound and append-only from the client.
 
-begin;
-
 -- ============================================================
 -- 1. Current v2.1.58 recovery data contract
 -- ============================================================
