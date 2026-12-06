@@ -9,8 +9,6 @@
 -- This migration preserves/recreates the hospital-member SELECT policy.
 -- It does not remove or change the database audit triggers.
 
-begin;
-
 alter table public.audit_logs enable row level security;
 
 do $paymind$
