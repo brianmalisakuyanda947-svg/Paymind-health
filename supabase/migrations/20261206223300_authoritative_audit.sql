@@ -7,8 +7,6 @@
 -- policy. Do not rely on client-originated events as sole evidence of a financial
 -- state change.
 
-begin;
-
 alter table public.audit_logs
   add column if not exists source text not null default 'client';
 
