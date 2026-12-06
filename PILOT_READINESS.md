@@ -200,7 +200,7 @@ Browser Back/Forward behaviour remains unconfirmed because Safari's navigation c
 
 - The GitHub repository was made private and the shared `dev` branch was created from `main`.
 - A separate PAYMIND DEV Supabase organisation/project was created. Its project dashboard showed a healthy project and no migration history at setup.
-- Kondwani was invited to PAYMIND DEV as a Developer; the invitation was shown as pending in the Team screen at the last screenshot.
+- Kondwani accepted the PAYMIND DEV Developer invitation, as confirmed by Brian.
 - The source SQL has been packaged into timestamped migrations under `supabase/migrations/` in this order: initial schema, v2.1.58 pilot hardening, recovery status alignment, authoritative audit, audit policy correction.
 - The migration copies omit embedded transaction-control statements so Supabase's migration runner can manage atomicity. Verification queries are separated under `supabase/verification/`.
 - Original root-level SQL files remain unchanged as historical references.
@@ -212,3 +212,5 @@ Browser Back/Forward behaviour remains unconfirmed because Safari's navigation c
 - The migration sequence still needs to be tested with the Supabase CLI against the PAYMIND DEV target, followed by the read-only verification queries and functional RLS/recovery/audit tests.
 - The v2.1.58 HTML still contains a hard-coded Supabase URL and publishable key for the earlier project. Separate development/production app configuration before using the app against PAYMIND DEV.
 - Do not put real hospital or patient financial data into either development or pilot environments until all security and release gates pass.
+
+- Latest migration-packaging GitHub Actions run passed on `dev` (run #42); all existing and newly added Node safety tests succeeded.
