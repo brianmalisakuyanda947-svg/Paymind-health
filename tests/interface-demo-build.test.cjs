@@ -17,7 +17,7 @@ test('builds the PayMind interface with no login and fictional sample data', () 
 
     const html = fs.readFileSync(path.join(outputDir, 'index.html'), 'utf8');
     assert.match(html, /PayMind Demonstration Hospital/);
-    assert.match(html, /Fictional data only/);
+    assert.match(html, /Fictional sample data only/);
     assert.match(html, /INTERFACE DEMO/);
     assert.doesNotMatch(html, /id="loginForm"/);
     assert.doesNotMatch(html, /Sign in to PayMind/);
