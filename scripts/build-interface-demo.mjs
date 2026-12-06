@@ -281,7 +281,6 @@ const previewBootstrap = `
 
 html = html.replace("</body>", previewBootstrap + "\n</body>");
 
-const outputDir = path.resolve(root, process.env.PAYMIND_DEMO_OUTPUT_DIR || "dist");
 await fs.rm(outputDir, {recursive:true,force:true});
 await fs.mkdir(outputDir,{recursive:true});
 await fs.writeFile(path.join(outputDir,"index.html"),html,"utf8");
