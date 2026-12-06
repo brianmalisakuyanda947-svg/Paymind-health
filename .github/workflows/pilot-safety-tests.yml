@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - pilot-readiness-audit-v1
+      - dev
       - add-invoice-export-v1
       - add-payment-claims-exports-v1
 
@@ -22,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Run pilot safety tests
         run: node --test tests/*.test.cjs
