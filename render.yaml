@@ -1,9 +1,9 @@
 services:
   - type: web
     runtime: static
-    name: paymind-dev-preview
+    name: paymind-interface-demo
     branch: dev
-    buildCommand: node scripts/build-dev-preview.mjs
+    buildCommand: node scripts/build-interface-demo.mjs
     staticPublishPath: ./dist
     autoDeploy: true
     headers:
@@ -22,8 +22,3 @@ services:
       - path: /*
         name: Cache-Control
         value: no-store
-    envVars:
-      - key: PAYMIND_SUPABASE_URL
-        sync: false
-      - key: PAYMIND_SUPABASE_PUBLISHABLE_KEY
-        sync: false
