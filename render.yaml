@@ -5,7 +5,7 @@ services:
     branch: dev
     buildCommand: node scripts/build-interface-demo.mjs
     staticPublishPath: ./dist
-    autoDeploy: true
+    autoDeployTrigger: checksPass
     headers:
       - path: /*
         name: X-Content-Type-Options
