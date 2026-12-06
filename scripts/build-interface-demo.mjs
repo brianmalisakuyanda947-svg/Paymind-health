@@ -57,6 +57,23 @@ const sb = createOfflineSupabase();`;
 
 html = html.slice(0, configStart) + offlineClient + html.slice(stateStart);
 
+// Remove the login screen and its submit handler entirely (not merely hide it).
+const loginMarkupStart = html.indexOf('<section id="loginScreen"');
+const loginMarkupEnd = html.indexOf('</section>', loginMarkupStart);
+if (loginMarkupStart < 0 || loginMarkupEnd < 0) {
+  throw new Error("Could not locate the login screen markup.");
+}
+html = html.slice(0, loginMarkupStart) + html.slice(loginMarkupEnd + '</section>'.length);
+
+const loginHandlerStart = html.indexOf("$('loginForm').addEventListener('submit'");
+const signOutHandlerStart = html.indexOf("$('signOut').onclick=async()=>{", loginHandlerStart);
+if (loginHandlerStart < 0 || signOutHandlerStart < 0) {
+  throw new Error("Could not locate the login form submit handler.");
+}
+html = html.slice(0, loginHandlerStart) +
+  "// Login submit handler removed from the interface-only preview.\\n\\n" +
+  html.slice(signOutHandlerStart);
+
 // Keep existing helpers and renderers, but prevent the app from switching to a login screen.
 const screenStart = html.indexOf("function screen(s){");
 const screenEnd = html.indexOf("\n}\n", screenStart);
