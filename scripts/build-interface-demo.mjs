@@ -30,14 +30,22 @@ if (configStart < 0 || stateStart < 0) {
 const offlineClient = `// Interface-only preview: no Supabase SDK, URL, key, authentication or network calls.
 function createOfflineSupabase(){
   function query(){
+    let writeAttempt=false;
+    const writeError=()=>new Error('This is an interface-only demo. Changes are not saved.');
     const q = {
       select(){ return this; }, eq(){ return this; }, neq(){ return this; },
       in(){ return this; }, order(){ return this; }, limit(){ return this; },
-      insert(){ return this; }, update(){ return this; }, upsert(){ return this; },
-      delete(){ return this; }, match(){ return this; }, filter(){ return this; },
-      single(){ return Promise.resolve({data:null,error:new Error('This is an interface-only demo. Changes are not saved.')}); },
-      maybeSingle(){ return Promise.resolve({data:null,error:null}); },
-      then(resolve,reject){ return Promise.resolve({data:[],error:null}).then(resolve,reject); }
+      insert(){ writeAttempt=true; return this; },
+      update(){ writeAttempt=true; return this; },
+      upsert(){ writeAttempt=true; return this; },
+      delete(){ writeAttempt=true; return this; },
+      match(){ return this; }, filter(){ return this; },
+      single(){ return Promise.resolve(writeAttempt?{data:null,error:writeError()}:{data:null,error:null}); },
+      maybeSingle(){ return Promise.resolve(writeAttempt?{data:null,error:writeError()}:{data:null,error:null}); },
+      then(resolve,reject){
+        const result=writeAttempt?{data:null,error:writeError()}:{data:[],error:null};
+        return Promise.resolve(result).then(resolve,reject);
+      }
     };
     return q;
   }
@@ -280,10 +288,13 @@ const previewBootstrap = `
     document.querySelectorAll('#appScreen input[type="file"]').forEach(input=>{input.disabled=true;});
   }
 
-  $('refresh')?.addEventListener('click',event=>{
-    event.preventDefault();
-    render();
-  },true);
+  const refreshButton=$('refresh');
+  if(refreshButton){
+    refreshButton.onclick=event=>{
+      event.preventDefault();
+      render();
+    };
+  }
   document.querySelectorAll('#appScreen form').forEach(form=>{
     form.addEventListener('submit',event=>event.preventDefault(),true);
   });
