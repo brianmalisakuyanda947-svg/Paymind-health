@@ -29,13 +29,6 @@
 - Run the read-only checks in `supabase/verification/pilot-migration-checks.sql` after applying the migration sequence.
 - Keep SQL migrations, test data and docs in Git. Keep passwords, access tokens, database URLs with credentials, and service-role keys out of Git.
 
-## Interface preview
-
-- Render publishes a no-login, offline interface demo from the `dev` branch.
-- The preview uses fictional in-browser data only and has no Supabase SDK or credentials.
-- It is for interface review; it does not test authentication, database writes, storage uploads or RLS.
-- The preview URL is publicly viewable by anyone who receives it. No-index directives are not access control.
-
 ## Pilot safety
 
 - Development data must be fictional or fully de-identified.
