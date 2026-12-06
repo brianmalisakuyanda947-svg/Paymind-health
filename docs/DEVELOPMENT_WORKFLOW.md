@@ -3,7 +3,7 @@
 ## Environments
 
 - **PAYMIND HEALTH** is the existing production organisation/project. Brian retains ownership. Do not link local development tooling or automation to it while building the MVP.
-- **PAYMIND DEV** is the separate development organisation/project. Brian is Owner; Kondwani is invited as Developer. Use synthetic data only.
+- **PAYMIND DEV** is the separate development organisation/project. Brian is Owner; Kondwani is Developer. Use synthetic data only.
 - GitHub repository: `brianmalisakuyanda947-svg/Paymind-health`.
 - Shared integration branch: `dev`.
 - Release branch: `main`.
@@ -29,9 +29,12 @@
 - Run the read-only checks in `supabase/verification/pilot-migration-checks.sql` after applying the migration sequence.
 - Keep SQL migrations, test data and docs in Git. Keep passwords, access tokens, database URLs with credentials, and service-role keys out of Git.
 
-## Application configuration gate
+## Interface preview
 
-The v2.1.58 app currently hard-codes the earlier Supabase project's URL and publishable key. Before testing it against PAYMIND DEV, move those values into environment-specific configuration. The development build must use the PAYMIND DEV project URL and publishable key; the production build must keep the production configuration. A service-role key must never be included in browser code.
+- Render publishes a no-login, offline interface demo from the `dev` branch.
+- The preview uses fictional in-browser data only and has no Supabase SDK or credentials.
+- It is for interface review; it does not test authentication, database writes, storage uploads or RLS.
+- The preview URL is publicly viewable by anyone who receives it. No-index directives are not access control.
 
 ## Pilot safety
 
