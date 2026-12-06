@@ -4,8 +4,6 @@
 -- NOT enable "written_off"; audited write-off accounting is not implemented.
 -- Safe to re-run. The transaction prevents a partial constraint change.
 
-begin;
-
 do $paymind$
 begin
   if exists (
