@@ -10,3 +10,10 @@ table{border-collapse:collapse;width:100%;min-width:580px}th{text-align:left;fon
 .scrim{display:none}
 @media(max-width:1050px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.content{padding:24px 20px}.topbar{padding:0 20px}}
 @media(max-width:700px){.sidebar{transform:translateX(-100%);transition:transform .2s ease}.sidebar.open{transform:translateX(0)}.scrim{display:block;position:fixed;inset:0;background:#102d4380;border:0;z-index:25;color:white}.main{margin-left:0}.mobile-menu{display:block;border:0;background:none;color:#365267}.topbar{height:58px;padding:0 13px;gap:10px}.crumb{margin-right:auto}.search{width:36px;padding:0 9px}.search input{display:none}.top-actions{gap:10px}.content{padding:21px 13px}.title-row{align-items:flex-start}.title-row h1{font-size:23px}.date{font-size:9px;padding:8px}.metrics{gap:9px}.metric{padding:12px}.metric>strong{font-size:20px}.metric-label{font-size:9px}.metric-icon{height:28px;width:28px}.content footer{flex-direction:column}.lower{grid-template-columns:1fr}}
+
+.state-card{display:flex;align-items:center;gap:12px;padding:18px;border:1px dashed #d8e2e8;border-radius:10px;background:#fbfdfe;color:#70808e;font-size:11px}
+.state-card b{display:block;color:#294458;font-size:11px}
+.state-card p{margin:4px 0 0;font-size:10px;line-height:1.5;color:#84929d}
+.state-error{border-color:#f0cbc7;background:#fff8f7;color:#b6534b}
+.spin{animation:paymind-spin 1s linear infinite}
+@keyframes paymind-spin{to{transform:rotate(360deg)}}
